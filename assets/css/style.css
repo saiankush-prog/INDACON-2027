@@ -2022,3 +2022,79 @@ section {
 .chea_logo {
   width: 400px;
 }
+
+/*--------------------------------------------------------------
+# Subtle Water-Themed Enhancements (InDACON-2027)
+--------------------------------------------------------------*/
+#hero {
+  background: linear-gradient(rgba(6, 28, 42, 0.72), rgba(9, 45, 67, 0.78)),
+    url("../img/hero-water-bg.jpg") center / cover no-repeat;
+}
+
+/* Subtle water ripple effect on existing buttons */
+.navbar .getstarted,
+#hero .btn-get-started,
+.about .content .btn-learn-more,
+.cta .cta-btn,
+button[type="submit"] {
+  position: relative;
+  overflow: hidden;
+}
+
+.navbar .getstarted::after,
+#hero .btn-get-started::after,
+.about .content .btn-learn-more::after,
+.cta .cta-btn::after,
+button[type="submit"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: rgba(40, 184, 208, 0.42);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.navbar .getstarted:hover::after,
+.navbar .getstarted:focus-visible::after,
+#hero .btn-get-started:hover::after,
+#hero .btn-get-started:focus-visible::after,
+.about .content .btn-learn-more:hover::after,
+.about .content .btn-learn-more:focus-visible::after,
+.cta .cta-btn:hover::after,
+.cta .cta-btn:focus-visible::after,
+button[type="submit"]:hover::after,
+button[type="submit"]:focus-visible::after {
+  animation: water-ripple 0.65s ease-out;
+}
+
+@keyframes water-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(16);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar .getstarted:hover::after,
+  .navbar .getstarted:focus-visible::after,
+  #hero .btn-get-started:hover::after,
+  #hero .btn-get-started:focus-visible::after,
+  .about .content .btn-learn-more:hover::after,
+  .about .content .btn-learn-more:focus-visible::after,
+  .cta .cta-btn:hover::after,
+  .cta .cta-btn:focus-visible::after,
+  button[type="submit"]:hover::after,
+  button[type="submit"]:focus-visible::after {
+    animation: none;
+  }
+}
+
